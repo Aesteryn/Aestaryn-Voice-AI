@@ -15,6 +15,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Fetch pinned Sherpa runtime and Russian voice
+        run: |
+          mkdir -p app/libs app/src/main/assets/voice
+          curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.15/sherpa-onnx-1.12.15.aar -o app/libs/sherpa.aar
+          curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-ru_RU-irina-medium.tar.bz2 -o /tmp/voice.tar.bz2
+          tar -xjf /tmp/voice.tar.bz2 --strip-components=1 -C app/src/main/assets/voice
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
